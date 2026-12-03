@@ -85,6 +85,14 @@ main{position:relative;overflow:hidden}
 .btn{display:inline-flex;align-items:center;gap:8px;min-height:46px;padding:0 16px;font:900 italic 15px Archivo,sans-serif;text-decoration:none;border:2px solid var(--blue);color:var(--blue);background:#fff;cursor:pointer}
 .btn.pri{background:var(--lime);border-color:var(--lime)}
 .btn.pri:hover{background:var(--green);border-color:var(--green)}
+.book{background:var(--blue);color:#fff;padding:14px 16px;font-size:15px}
+.book p{margin:0 0 8px}
+.mailrow{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+.mailrow span{font-weight:600;overflow-wrap:anywhere;flex:1 1 180px}
+.mailrow button{font:900 italic 14px Archivo,sans-serif;min-height:42px;padding:0 14px;border:0;background:var(--lime);color:var(--blue);cursor:pointer}
+.via{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.via a{display:inline-flex;align-items:center;min-height:42px;padding:0 14px;border:2px solid #fff;color:#fff;text-decoration:none;font:900 italic 14px Archivo,sans-serif}
+.via a:hover{background:#fff;color:var(--blue)}
 .offer{background:var(--orange);color:#fff;padding:14px 16px;font-size:15px}
 .offer strong{display:block;font:900 italic 17px Archivo,sans-serif;text-transform:uppercase;margin-bottom:2px}
 .code{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:10px}
@@ -247,7 +255,9 @@ function card(p,i){
  return `<article class="card" style="--c:${ACC[i%ACC.length]}"><div><span class="zone">${esc(zl(p.z))}</span><h3 class="big">${esc(p.n)}</h3></div>
  <div class="row">${ico.pin}<a href="${esc(maps)}" target="_blank" rel="noopener">${esc(p.a)}</a></div>
  <div class="row">${ico.mail}<a href="mailto:${esc(p.e)}">${esc(p.e)}</a></div>${offer}
- <div class="acts"><a class="btn pri" href="mailto:${esc(p.e)}?subject=${encodeURIComponent(t.subj)}">${esc(t.ask)} ${ico.arr}</a><a class="btn" href="${esc(p.url||maps)}" target="_blank" rel="noopener">${esc(p.url?t.site:t.maps)}</a></div></article>`;
+ <div class="acts"><button type="button" class="btn pri" data-book aria-expanded="false">${esc(t.ask)} ${ico.arr}</button><a class="btn" href="${esc(p.url||maps)}" target="_blank" rel="noopener">${esc(p.url?t.site:t.maps)}</a></div>
+ <div class="book" hidden><p>Send your booking request to:</p><div class="mailrow"><span>${esc(p.e)}</span><button type="button" data-copy="${esc(p.e)}" data-label="Copy email">Copy email</button></div>
+ <div class="via"><a href="https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(p.e)}&su=${encodeURIComponent(t.subj)}" target="_blank" rel="noopener">Gmail</a><a href="https://outlook.live.com/mail/0/deeplink/compose?to=${encodeURIComponent(p.e)}&subject=${encodeURIComponent(t.subj)}" target="_blank" rel="noopener">Outlook</a><a href="mailto:${esc(p.e)}?subject=${encodeURIComponent(t.subj)}">Mail app</a></div></div></article>`;
 }
 function render(){
  const t=T[L],s=q.value.trim().toLowerCase();
@@ -262,9 +272,10 @@ function render(){
 }
 chips.addEventListener("click",e=>{const b=e.target.closest("[data-z]");if(!b)return;zone=b.dataset.z;render()});
 q.addEventListener("input",render);
+grid.addEventListener("click",e=>{const b=e.target.closest("[data-book]");if(!b)return;const box=b.closest(".card").querySelector(".book");const open=box.hidden;box.hidden=!open;b.setAttribute("aria-expanded",open)});
 grid.addEventListener("click",async e=>{const b=e.target.closest("[data-copy]");if(!b)return;const t=T[L];
  try{await navigator.clipboard.writeText(b.dataset.copy);b.textContent=t.copied}catch(err){b.textContent=t.copyErr}
- setTimeout(()=>{b.textContent=T[L].copy},2000)});
+ setTimeout(()=>{b.textContent=b.dataset.label||T[L].copy},2000)});
 const wall=document.getElementById("wall"),hero=document.querySelector(".hero");
 const it='<span class="item">SODA SORRENTO<img src="img/logo-violet.png" alt=""></span>',half=it.repeat(6);
 let nRows=0;
