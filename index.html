@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#2200B7">
+<title>SODA Partner Stays</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:ital,wght@0,400;0,500;0,600;0,900;1,800;1,900&display=swap" rel="stylesheet">
+<style>
+/* VOICE: SODA's own festival voice: loud, italic, confident, then clear and practical.
+   IDEA: a SODA social post turned into a guide: tilted panels on a wall of repeated SODA SORRENTO type.
+   PICTURE: orange tilted panel with the full-colour mark over the blue type wall, then the lime date marquee.
+   COLOUR and TYPE: brand blue #2200B7, pattern #2F08DB, lime #D3FB32, orange #FF6600, green #19EC86, sky #A9E4FF; Archivo Black Italic uppercase + Archivo.
+   LAYOUT: top bar, hero panel, marquee, filter bar, white square cards on blue with floating S-O-D-A outline shapes, deep footer. */
+:root{color-scheme:dark;--blue:#2200B7;--pat:#2F08DB;--lime:#D3FB32;--orange:#FF6600;--green:#19EC86;--sky:#A9E4FF;--deep:#0C0A73;--ink:#16007a}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--blue);color:#fff;font:16px/1.55 Archivo,system-ui,sans-serif;overflow-x:clip}
+.band{padding:clamp(28px,4vw,64px) max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto;position:relative}
+.big{font-weight:900;font-style:italic;text-transform:uppercase;letter-spacing:-.02em;line-height:.98}
+:focus-visible{outline:3px solid var(--lime);outline-offset:3px}
+
+/* top bar */
+.bar{position:relative;z-index:3;display:flex;justify-content:space-between;align-items:center;gap:16px;max-width:1440px;margin:0 auto;padding:12px clamp(16px,3vw,40px);min-height:70px}
+.bar>a{display:flex}
+.bar .word{height:32px}
+.word{height:44px;width:auto;display:block}
+.nav{display:flex;align-items:center;gap:16px}
+.nav a{color:var(--lime);font:500 14px/1.6 Archivo,sans-serif;white-space:nowrap;text-decoration:none;padding:4px;background:linear-gradient(var(--lime),var(--lime)) left calc(100% - 2px)/0 1px no-repeat;transition:background-size .3s ease-out}
+.nav a:hover{background-size:calc(100% - 8px) 1px;background-position:4px calc(100% - 2px)}
+.cta{display:inline-flex;align-items:center;gap:8px;flex:none;padding:12px 12px 10px;border:.8px solid var(--lime);color:var(--lime);text-decoration:none;font:900 italic 16px/1.4 Archivo,sans-serif;letter-spacing:-.06em}
+.cta:hover{background:var(--lime);color:var(--blue)}
+@media(max-width:900px){.nav{display:none}}
+
+/* hero */
+.hero{position:relative;isolation:isolate;overflow:hidden;padding:128px 0}
+.wall{position:absolute;inset:0;z-index:-1;display:flex;flex-direction:column;justify-content:center;overflow:hidden;pointer-events:none;user-select:none}
+.wall .row{display:flex;width:max-content;flex:none}
+.wall .item{display:flex;align-items:center;gap:29px;padding-right:29px;height:84px;font:900 italic 88px/72px Archivo,sans-serif;text-transform:uppercase;color:var(--pat);white-space:nowrap}
+.wall .item img{width:63px;height:72px;object-fit:contain;flex:none}
+@media(prefers-reduced-motion:no-preference){.wall .row{animation:run 60s linear infinite}.wall .row:nth-child(even){animation-duration:45s;animation-direction:reverse}}
+.pwrap{max-width:1440px;margin:0 auto;padding:0 min(8.6%,124px)}
+.panel{background:var(--orange);clip-path:polygon(54px 0,100% 0,calc(100% - 54px) 100%,0 100%);padding:32px 80px;display:flex;flex-direction:column;align-items:center;gap:32px;text-align:center}
+.panel img{width:clamp(64px,6vw,84px);height:auto;display:block}
+h1{margin:0;font-size:clamp(2.5rem,5.6vw,5rem);line-height:clamp(2.75rem,5.6vw,4.5rem);text-wrap:balance}
+h1 em{display:block;font-style:italic;color:var(--lime)}
+.lead{font-size:17px;max-width:58ch;margin:0 auto;color:#fff}
+.stats{display:flex;justify-content:center;flex-wrap:wrap;gap:8px 28px;margin-top:22px;font-size:14px;text-transform:uppercase;letter-spacing:.04em}
+.stats b{font:900 italic 30px Archivo,sans-serif;color:var(--blue);margin-right:6px;vertical-align:-3px}
+
+/* marquee */
+.mwrap{position:relative;z-index:3;overflow:hidden;padding:calc(1.6vw + 10px) 0;margin:calc(-1.6vw - 10px) 0 0}
+.marquee{background:var(--lime);color:var(--blue);overflow:hidden;border-block:6px solid var(--lime);box-shadow:inset 0 3px 0 #fff,inset 0 -3px 0 #fff;transform:rotate(-1.6deg);margin-inline:-4%}
+.track{display:flex;width:max-content;align-items:center;gap:28px;padding:12px 0}
+.track span{font:900 italic 18px Archivo,sans-serif;text-transform:uppercase;letter-spacing:-.01em;white-space:nowrap}
+.track img{height:34px;width:auto}
+@media(prefers-reduced-motion:no-preference){.track{animation:run 40s linear infinite}@keyframes run{to{transform:translateX(-50%)}}}
+
+/* tools */
+.tools{position:sticky;top:0;z-index:6;background:var(--blue);border-bottom:2px solid var(--pat);padding-block:14px}
+.tools .wrap{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.search{flex:1 1 260px;position:relative}
+.search input{width:100%;font:inherit;font-size:16px;padding:11px 14px 11px 44px;min-height:48px;border:2px solid #fff;border-radius:0;background:transparent;color:#fff}
+.search input::placeholder{color:#c9c0f5}
+.search svg{position:absolute;left:14px;top:50%;transform:translateY(-50%);width:20px;height:20px;stroke:#fff}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{font:900 italic 15px Archivo,sans-serif;text-transform:uppercase;min-height:48px;padding:0 16px;border:2px solid var(--lime);background:transparent;color:var(--lime);cursor:pointer}
+.chip[aria-pressed=true]{background:var(--lime);color:var(--blue)}
+
+/* list */
+main{position:relative;overflow:hidden}
+.shape{position:absolute;width:clamp(120px,16vw,220px);height:auto;opacity:.9;pointer-events:none}
+.count{font-size:14px;text-transform:uppercase;letter-spacing:.06em;color:var(--sky);margin:0 0 18px}
+.grid{position:relative;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));gap:18px}
+.card{background:#fff;color:var(--ink);padding:22px;display:flex;flex-direction:column;gap:12px;border-top:8px solid var(--c,var(--lime))}
+.zone{font-size:12px;font-weight:600;text-transform:uppercase;letter-spacing:.08em;color:var(--blue)}
+.card h3{margin:4px 0 0;font-size:24px;text-wrap:balance;color:var(--blue)}
+.row{display:flex;gap:10px;align-items:flex-start;font-size:15px}
+.row svg{flex:none;width:18px;height:18px;margin-top:3px;stroke:var(--blue);fill:none;stroke-width:2}
+.row a{color:var(--ink);text-decoration-color:#c9c0f5;text-underline-offset:3px;overflow-wrap:anywhere}
+.row a:hover{text-decoration-color:var(--blue)}
+.acts{display:flex;flex-wrap:wrap;gap:8px;margin-top:auto;padding-top:6px}
+.btn{display:inline-flex;align-items:center;gap:8px;min-height:46px;padding:0 16px;font:900 italic 15px Archivo,sans-serif;text-decoration:none;border:2px solid var(--blue);color:var(--blue);background:#fff;cursor:pointer}
+.btn.pri{background:var(--lime);border-color:var(--lime)}
+.btn.pri:hover{background:var(--green);border-color:var(--green)}
+.offer{background:var(--orange);color:#fff;padding:14px 16px;font-size:15px}
+.offer strong{display:block;font:900 italic 17px Archivo,sans-serif;text-transform:uppercase;margin-bottom:2px}
+.code{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:10px}
+.code span{font:900 italic 18px Archivo,sans-serif;letter-spacing:.02em;background:var(--blue);color:var(--lime);padding:8px 12px;white-space:nowrap}
+.code button{font:900 italic 14px Archivo,sans-serif;min-height:42px;padding:0 14px;border:2px solid #fff;background:transparent;color:#fff;cursor:pointer}
+.empty{grid-column:1/-1;padding:40px 0;text-align:center;color:var(--sky)}
+
+.foot{background:var(--blue);padding-top:48px;margin-top:clamp(32px,5vw,64px);display:flex;flex-direction:column;gap:8px}
+.fwrap{width:100%;max-width:1440px;margin:0 auto;padding:0 clamp(16px,3vw,40px);display:flex;flex-direction:column;gap:56px}
+.fwrap .bar{margin:0;max-width:none;width:100%;padding:0;min-height:46px;gap:32px}
+.fgrid{display:flex;align-items:stretch;gap:48px}
+.fcol1{flex:0 1 auto;display:flex;flex-direction:column;justify-content:space-between;gap:24px}
+.fgrid h2,.social a{font:900 italic clamp(2rem,4vw,2.5rem)/1.1 Archivo,sans-serif;letter-spacing:-.02em;text-transform:uppercase;margin:0}
+.fgrid h2{color:#fff}
+.social{display:flex;flex-direction:column}
+.social a{color:var(--lime);text-decoration:none;width:fit-content}
+.social a:hover{color:#fff}
+.help{flex:none;width:337px;display:flex;flex-direction:column;align-items:flex-start;gap:32px}
+.help p{margin:0;font:900 20px/1.4 Archivo,sans-serif;color:#fff}
+.cbtn{display:inline-flex;align-items:center;gap:8px;padding:16px 12px 16px 16px;background:var(--lime);color:var(--blue);text-decoration:none;font:900 italic 16px/1.4 Archivo,sans-serif;letter-spacing:-.06em;white-space:nowrap}
+.cbtn:hover{background:#fff}
+.fpic{flex:1;min-width:248px;aspect-ratio:317/201;overflow:hidden;background:#000}
+.fpic img{width:100%;height:100%;object-fit:cover;display:block}
+.legal{display:flex;align-items:center;justify-content:space-between;gap:32px;padding-bottom:0;font-size:14px;line-height:1.6;color:var(--sky)}
+.legal>span:first-child{font-weight:500}
+.legal .pol{display:flex;flex-wrap:wrap;justify-content:center;gap:8px 24px}
+.legal a{color:var(--sky);text-decoration:none;white-space:nowrap}
+.legal a:hover{color:var(--lime)}
+.legal .by{display:flex;align-items:center;gap:14px;white-space:nowrap}
+.legal .by a{color:#fff;font-size:16px;margin:0}
+.legal .by a:hover{color:#ff6ac8}
+.huge{background:var(--pat);overflow:hidden;padding:12px 0}
+.huge .run{display:flex;width:max-content}
+.huge span{font:900 italic clamp(96px,15vw,300px)/1 Archivo,sans-serif;letter-spacing:-.04em;color:#fff;white-space:nowrap;padding-right:.08em}
+@media(prefers-reduced-motion:no-preference){.huge .run{animation:run 30s linear infinite}}
+@media(max-width:1023px){.fwrap .bar{flex-direction:column;gap:24px}.fgrid{flex-direction:column;gap:24px}.help{width:auto}.fpic{min-width:0;width:100%}.legal{flex-direction:column;gap:16px;text-align:center}.legal .pol{flex-direction:column;align-items:center}}
+@media(max-width:600px){.tools{position:static}.hero{padding:96px 0}.panel{clip-path:polygon(22px 0,100% 0,calc(100% - 22px) 100%,0 100%);padding:64px 24px}.shape{display:none}.word{height:36px}.cta{font-size:14px;padding:10px 10px 8px}}
+</style>
+</head>
+<body>
+<div class="bar">
+ <a href="https://www.sodasorrento.com/" aria-label="SODA – sodasorrento.com"><img class="word" src="img/logo-white.png" alt="SODA"></a>
+ <nav class="nav" aria-label="SODA">
+  <a href="https://www.sodasorrento.com/art-exhibition">Digital Art Exhibition</a>
+  <a href="https://www.sodasorrento.com/#speakers">Agenda</a>
+  <a href="https://www.sodasorrento.com/how-to-get-to-soda">How to get to SODA</a>
+ </nav>
+ <a class="cta" href="https://www.sodasorrento.com/#tickets">Book Your Spot Now <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+</div>
+
+<header class="hero">
+ <div class="wall" id="wall" aria-hidden="true"></div>
+ <div class="pwrap">
+ <div class="panel">
+  <img src="img/mark.png" alt="">
+  <h1 class="big"><span data-i="h1a"></span><em data-i="h1b"></em></h1>
+  <p class="lead" data-i="lead"></p>
+ </div>
+ </div>
+</header>
+
+<div class="mwrap" aria-hidden="true"><div class="marquee"><div class="track" id="track" data-speed="84"></div></div></div>
+
+<div class="tools band" role="search">
+ <div class="wrap">
+  <label class="search">
+   <svg viewBox="0 0 24 24" fill="none" stroke-width="2.4" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg>
+   <input id="q" type="search" autocomplete="off">
+  </label>
+  <div class="chips" id="chips"></div>
+ </div>
+</div>
+
+<main class="band" style="padding-top:26px">
+ <img class="shape" src="img/o.png" alt="" style="top:40px;right:-60px">
+ <img class="shape" src="img/a.png" alt="" style="top:46%;left:-70px">
+ <img class="shape" src="img/d.png" alt="" style="bottom:20px;right:4%">
+ <img class="shape" src="img/s.png" alt="" style="bottom:28%;left:38%;opacity:.5">
+ <div class="wrap">
+  <p class="count" id="count" aria-live="polite"></p>
+  <div class="grid" id="grid"></div>
+ </div>
+</main>
+
+<footer class="foot">
+ <div class="fwrap">
+  <div class="bar">
+ <a href="https://www.sodasorrento.com/" aria-label="SODA – sodasorrento.com"><img class="word" src="img/logo-white.png" alt="SODA"></a>
+ <nav class="nav" aria-label="SODA footer">
+  <a href="https://www.sodasorrento.com/art-exhibition">Digital Art Exhibition</a>
+  <a href="https://www.sodasorrento.com/#speakers">Agenda</a>
+  <a href="https://www.sodasorrento.com/how-to-get-to-soda">How to get to SODA</a>
+ </nav>
+ <a class="cta" href="https://www.sodasorrento.com/#tickets">Book Your Spot Now <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+</div>
+  <div class="fgrid">
+   <div class="fcol1">
+    <h2>Do you need any help?</h2>
+    <div class="social">
+     <a href="https://www.instagram.com/soda.festival">Instagram</a>
+     <a href="https://www.linkedin.com/in/soda-festival-a900063a0/">Linkedin</a>
+    </div>
+   </div>
+   <div class="help">
+    <p>Want to know more about the festival, speakers, or how to join? Drop us a message. We’d love to hear from you.</p>
+    <a class="cbtn" href="mailto:ciao@sodasorrento.com">Contact with the team <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+   </div>
+   <div class="fpic"><img src="img/team.jpg" alt="The SODA team on stage celebrating at the festival" loading="lazy"></div>
+  </div>
+  <div class="legal">
+   <span>© Soda Sorrento - All rights reserved 2026</span>
+   <nav class="pol" aria-label="Legal">
+    <a href="https://www.sodasorrento.com/privacy">Privacy Policy</a>
+    <a href="https://www.sodasorrento.com/cookie-policy">Cookie Policy</a>
+    <a href="https://www.sodasorrento.com/termini">Termini e Condizioni</a>
+   </nav>
+   <span class="by">Created with love by <a href="https://thedigitalbunch.com/">Digital Bunch</a></span>
+  </div>
+ </div>
+ <div class="huge" aria-hidden="true"><div class="run" data-speed="67"><span>SODA SORRENTO SODA SORRENTO&nbsp;</span><span>SODA SORRENTO SODA SORRENTO&nbsp;</span></div></div>
+</footer>
+
+<script>
+{
+const P=[
+ {n:"Sorrento Sweet Sirena",e:"sorrentosweetsirena@gmail.com",a:"Corso Italia 228, 80067 Sorrento (NA)",z:"B&B"},
+ {n:"Relais del Corso",e:"sorrentopoolsuites@gmail.com",a:"Corso Italia 198, 80067 Sorrento (NA)",z:"B&B"},
+ {n:"Colors&Suites",e:"sorrentopoolsuites@gmail.com",a:"Corso Italia 212, 80067 Sorrento (NA)",z:"B&B"},
+ {n:"B&B Caruso",e:"carusorooms@gmail.com",a:"Corso Italia 329, 80067 Sorrento (NA)",z:"B&B",code:"CARUSOSODA20"},
+ {n:"The Reef Sorrento B&B",e:"info@thereefsorrento.it",a:"Viale Montariello 3, 80067 Sorrento (NA)",z:"B&B"},
+ {n:"Sea Room Sorrento",e:"info@searoomsorrento.com",a:"Corso Italia 269, 80067 Sorrento (NA)",z:"B&B"},
+ {n:"Casa Aurora – Stay in Sorrento",e:"info@casavacanzeaurora.com",a:"Via Atigliana 15, 80067 Sorrento (NA)",z:"B&B"},
+ {n:"Hostel Le Sirene",e:"info@hostellesirene.com",a:"Via degli Aranci 160, 80067 Sorrento (NA)",z:"Hotel"},
+ {n:"Casa Laura",e:"info@hostellesirene.com",a:"Via degli Aranci 160, 80067 Sorrento (NA)",z:"B&B"},
+ {n:"B&B Le Sirene",e:"info@hostellesirene.com",a:"Via degli Aranci 57, 80067 Sorrento (NA)",z:"B&B",url:"https://www.bebluxurylesirene.com/en/"},
+ {n:"Grand Hotel Cesare Augusto",e:"info@hotelcesareaugusto.com",a:"Via degli Aranci 108, 80067 Sorrento (NA)",z:"Hotel"},
+ {n:"Tasso Suites & SPA Sorrento",e:"info@tassosuites.it",a:"Via Luigi De Maio 13, 80067 Sorrento (NA)",z:"Hotel"}
+];
+const T={
+ en:{h1a:"Where to stay",h1b:"in Sorrento",lead:"B&Bs, hotels and guesthouses partnering with SODA Festival. To book, email the property directly.",st1:"partner stays",f1:"SODA – Sorrento Digital Art Festival · Partner stays",f2:"List updated December 2026",ph:"Search by name or street…",
+  mq:["March 11 · 12 · 13, 2027","Teatro Tasso","Piazza Sant’Antonino 25, Sorrento (NA), Italy"],
+  Tutte:"All",all:n=>`${n} partner properties`,some:(k,n)=>`${k} of ${n} properties`,none:"No property found. Try another name.",
+  offer:"SODA perk",offerTxt:"Quote this code in your booking email:",copy:"Copy code",copied:"Copied ✓",copyErr:"Select and copy",ask:"Book by email",subj:"Availability request – SODA partner",maps:"Map",site:"Website"}
+};
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const ZONES=["Tutte","B&B","Hotel"];
+const ACC=["#D3FB32","#19EC86","#FF6600","#A9E4FF"];
+let zone="Tutte";const L="en";
+const q=document.getElementById("q"),grid=document.getElementById("grid"),count=document.getElementById("count"),chips=document.getElementById("chips"),track=document.getElementById("track");
+const zl=z=>T[L][z]||z;
+const ico={
+ pin:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21Z"/><circle cx="12" cy="9.5" r="2.5"/></svg>',
+ mail:'<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14"/><path d="m3 7 9 6 9-6"/></svg>',
+ wa:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l1.3-4A8 8 0 1 1 8 18.7Z"/><path d="M9 9.5c0 3 2.5 5.5 5.5 5.5l1.2-1.4-2-1-1 .9a4 4 0 0 1-2.2-2.2l.9-1-1-2Z"/></svg>',
+ arr:'<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.6" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>'
+};
+function card(p,i){
+ const t=T[L],maps="https://www.google.com/maps/search/?api=1&query="+encodeURIComponent(p.n+", "+p.a);
+ const offer=p.code?`<div class="offer"><strong>${esc(t.offer)}</strong>${esc(t.offerTxt)}<div class="code"><span>${esc(p.code)}</span><button type="button" data-copy="${esc(p.code)}">${esc(t.copy)}</button></div></div>`:"";
+ return `<article class="card" style="--c:${ACC[i%ACC.length]}"><div><span class="zone">${esc(zl(p.z))}</span><h3 class="big">${esc(p.n)}</h3></div>
+ <div class="row">${ico.pin}<a href="${esc(maps)}" target="_blank" rel="noopener">${esc(p.a)}</a></div>
+ <div class="row">${ico.mail}<a href="mailto:${esc(p.e)}">${esc(p.e)}</a></div>${offer}
+ <div class="acts"><a class="btn pri" href="mailto:${esc(p.e)}?subject=${encodeURIComponent(t.subj)}">${esc(t.ask)} ${ico.arr}</a><a class="btn" href="${esc(p.url||maps)}" target="_blank" rel="noopener">${esc(p.url?t.site:t.maps)}</a></div></article>`;
+}
+function render(){
+ const t=T[L],s=q.value.trim().toLowerCase();
+ for(const el of document.querySelectorAll("[data-i]"))el.textContent=t[el.dataset.i];
+ q.placeholder=t.ph;q.setAttribute("aria-label",t.ph);
+ const one=t.mq.map(x=>`<span>${esc(x)}</span><img src="img/logo-blue.png" alt="">`).join("");
+ track.innerHTML=one+one+one+one;
+ const list=P.filter(p=>(zone==="Tutte"||p.z===zone)&&(!s||(p.n+" "+p.a).toLowerCase().includes(s)));
+ chips.innerHTML=ZONES.map(z=>`<button class="chip" type="button" aria-pressed="${z===zone}" data-z="${esc(z)}">${esc(zl(z))}</button>`).join("");
+ count.textContent=list.length===P.length?t.all(P.length):t.some(list.length,P.length);
+ grid.innerHTML=list.length?list.map(card).join(""):`<p class="empty">${esc(t.none)}</p>`;
+}
+chips.addEventListener("click",e=>{const b=e.target.closest("[data-z]");if(!b)return;zone=b.dataset.z;render()});
+q.addEventListener("input",render);
+grid.addEventListener("click",async e=>{const b=e.target.closest("[data-copy]");if(!b)return;const t=T[L];
+ try{await navigator.clipboard.writeText(b.dataset.copy);b.textContent=t.copied}catch(err){b.textContent=t.copyErr}
+ setTimeout(()=>{b.textContent=T[L].copy},2000)});
+const wall=document.getElementById("wall"),hero=document.querySelector(".hero");
+const it='<span class="item">SODA SORRENTO<img src="img/logo-violet.png" alt=""></span>',half=it.repeat(6);
+let nRows=0;
+const buildWall=()=>{const n=Math.max(1,Math.floor(hero.clientHeight/84));if(n===nRows)return;nRows=n;
+ wall.innerHTML=Array.from({length:n},(_,i)=>`<div class="row" data-speed="${i%2?13:11}" data-off="${(i*37)%100}">${half}${half}</div>`).join("");setSpeeds()};
+render();
+/* speeds in px per second, measured on sodasorrento.com */
+function setSpeeds(){for(const el of document.querySelectorAll("[data-speed]")){const d=(el.scrollWidth/2)/Number(el.dataset.speed);el.style.animationDuration=d.toFixed(1)+"s";if(el.dataset.off)el.style.animationDelay=(-d*el.dataset.off/100).toFixed(1)+"s"}}
+buildWall();setSpeeds();
+const wallRO=new ResizeObserver(buildWall);wallRO.observe(hero);
+if(document.fonts&&document.fonts.ready)document.fonts.ready.then(setSpeeds);
+}
+</script>
+</body>
+</html>
