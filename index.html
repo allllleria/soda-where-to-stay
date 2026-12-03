@@ -47,6 +47,8 @@ body{margin:0;background:var(--blue);color:#fff;font:16px/1.55 Archivo,system-ui
 h1{margin:0;font-size:clamp(2.5rem,5.6vw,5rem);line-height:clamp(2.75rem,5.6vw,4.5rem);text-wrap:balance}
 h1 em{display:block;font-style:italic;color:var(--lime)}
 .lead{font-size:17px;max-width:58ch;margin:0 auto;color:#fff}
+.deal{font-size:17px;line-height:1.55;max-width:62ch;margin:-12px auto 0;color:#fff}
+.deal strong{display:block;font:900 italic 22px/1.2 Archivo,sans-serif;text-transform:uppercase;letter-spacing:-.02em;color:var(--lime);margin-bottom:4px}
 .stats{display:flex;justify-content:center;flex-wrap:wrap;gap:8px 28px;margin-top:22px;font-size:14px;text-transform:uppercase;letter-spacing:.04em}
 .stats b{font:900 italic 30px Archivo,sans-serif;color:var(--blue);margin-right:6px;vertical-align:-3px}
 
@@ -150,6 +152,7 @@ main{position:relative;overflow:hidden}
   <img src="img/mark.png" alt="">
   <h1 class="big"><span data-i="h1a"></span><em data-i="h1b"></em></h1>
   <p class="lead" data-i="lead"></p>
+  <p class="deal"><strong>Exclusive rates for SODA attendees.</strong> Discounts are available only for direct bookings with the property, not through third-party platforms. Simply mention you’re attending SODA Festival when making your reservation.</p>
  </div>
  </div>
 </header>
@@ -232,7 +235,7 @@ const P=[
  {n:"Tasso Suites & SPA Sorrento",e:"info@tassosuites.it",a:"Via Luigi De Maio 13, 80067 Sorrento (NA)",z:"Hotel"}
 ];
 const T={
- en:{h1a:"Where to stay",h1b:"in Sorrento",lead:"B&Bs, hotels and guesthouses partnering with SODA Festival. To book, email the property directly.",st1:"partner stays",f1:"SODA – Sorrento Digital Art Festival · Partner stays",f2:"List updated December 2026",ph:"Search by name or street…",
+ en:{h1a:"Where to stay",h1b:"in Sorrento",lead:"B&Bs, hotels and guesthouses partnering with SODA Festival.",st1:"partner stays",f1:"SODA – Sorrento Digital Art Festival · Partner stays",f2:"List updated December 2026",ph:"Search by name or street…",
   mq:["March 11 · 12 · 13, 2027","Teatro Tasso","Piazza Sant’Antonino 25, Sorrento (NA), Italy"],
   Tutte:"All",all:n=>`${n} partner properties`,some:(k,n)=>`${k} of ${n} properties`,none:"No property found. Try another name.",
   offer:"SODA perk",offerTxt:"Quote this code in your booking email:",copy:"Copy code",copied:"Copied ✓",copyErr:"Select and copy",ask:"Book by email",subj:"Availability request – SODA partner",maps:"Map",site:"Website"}
