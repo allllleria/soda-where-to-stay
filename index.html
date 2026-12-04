@@ -245,7 +245,7 @@ const P=[
  {n:"Sorrento Sweet Sirena",e:"sorrentosweetsirena@gmail.com",a:"Corso Italia 228, 80067 Sorrento (NA)",z:"B&B",bk:172,ph:["sweet-sirena-1","sweet-sirena-2","sweet-sirena-3","sweet-sirena-4","sweet-sirena-5","sweet-sirena-6"]},
  {n:"Relais del Corso",e:"sorrentopoolsuites@gmail.com",a:"Corso Italia 198, 80067 Sorrento (NA)",z:"B&B",sp:140,ph:["relais-del-corso-1","relais-del-corso-2","relais-del-corso-3","relais-del-corso-4","relais-del-corso-5","relais-del-corso-6"]},
  {n:"Colors&Suites",e:"sorrentopoolsuites@gmail.com",a:"Corso Italia 212, 80067 Sorrento (NA)",z:"B&B",ph:["colors-suites-1","colors-suites-2","colors-suites-3","colors-suites-4","colors-suites-5","colors-suites-6","colors-suites-7"]},
- {n:"B&B Caruso",e:"carusorooms@gmail.com",a:"Corso Italia 329, 80067 Sorrento (NA)",z:"B&B",code:"CARUSOSODA20"},
+ {n:"B&B Caruso",e:"carusorooms@gmail.com",a:"Corso Italia 329, 80067 Sorrento (NA)",z:"B&B",code:"CARUSOSODA20",bk:68,mp:"https://maps.app.goo.gl/zj1qzKz4wgK2uWii8",ph:["caruso-1","caruso-2","caruso-3","caruso-4","caruso-5","caruso-6"]},
  {n:"The Reef Sorrento B&B",e:"info@thereefsorrento.it",a:"Viale Montariello 3, 80067 Sorrento (NA)",z:"B&B"},
  {n:"Sea Room Sorrento",e:"info@searoomsorrento.com",a:"Corso Italia 269, 80067 Sorrento (NA)",z:"B&B"},
  {n:"Casa Aurora – Stay in Sorrento",e:"info@casavacanzeaurora.com",a:"Via Atigliana 15, 80067 Sorrento (NA)",z:"B&B"},
@@ -279,7 +279,7 @@ const ico={
  arr:'<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.6" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>'
 };
 function card(p,i){
- const t=T[L],maps="https://www.google.com/maps/search/?api=1&query="+encodeURIComponent(p.n+", "+p.a);
+ const t=T[L],maps=p.mp||"https://www.google.com/maps/search/?api=1&query="+encodeURIComponent(p.n+", "+p.a);
  const offer=p.code?`<div class="offer"><strong>${esc(t.offer)}</strong>${esc(t.offerTxt)}<div class="code"><span>${esc(p.code)}</span><button type="button" data-copy="${esc(p.code)}">${esc(t.copy)}</button></div></div>`:"";
  const gal=p.ph&&p.ph.length?`<div class="gal"><button type="button" class="gmain" data-open="0" aria-label="Open photos of ${esc(p.n)}"><img src="img/stays/${esc(p.ph[0])}.jpg" alt="${esc(p.n)}" loading="lazy"></button><div class="gthumbs">${p.ph.map((f,k)=>`<button type="button" data-th="${k}" aria-label="Photo ${k+1}"${k?"":' aria-current="true"'}><img src="img/stays/${esc(f)}-t.jpg" alt="" loading="lazy"></button>`).join("")}</div></div>`:"";
  const price=soda(p)?`<div class="rate"><b>from €${soda(p)}</b> / night<small>Indicative price with SODA discount</small></div>`:"";
