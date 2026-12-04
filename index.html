@@ -264,7 +264,7 @@ const T={
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const ZONES=["Tutte","B&B","Hotel"];
 /* bk = Booking.com price per night; shown with the 20% SODA discount */
-const DISC=0.2,BANDS=[{l:"Under €100",max:100},{l:"€100–150",max:150},{l:"Over €150",max:Infinity}];
+const DISC=0.2,BANDS=[{l:"Under €80",max:80},{l:"€80–130",max:130},{l:"€130+",max:Infinity}];
 const soda=p=>p.sp||(p.bk?Math.round(p.bk*(1-DISC)):0); /* sp = SODA price given directly */
 const band=p=>soda(p)?BANDS.findIndex(b=>soda(p)<b.max)+1:0;
 let price=0;
