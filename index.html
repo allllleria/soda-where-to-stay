@@ -243,7 +243,7 @@ main{position:relative;overflow:hidden}
 {
 const P=[
  {n:"Sorrento Sweet Sirena",e:"sorrentosweetsirena@gmail.com",a:"Corso Italia 228, 80067 Sorrento (NA)",z:"B&B",bk:172,ph:["sweet-sirena-1","sweet-sirena-2","sweet-sirena-3","sweet-sirena-4","sweet-sirena-5","sweet-sirena-6"]},
- {n:"Relais del Corso",e:"sorrentopoolsuites@gmail.com",a:"Corso Italia 198, 80067 Sorrento (NA)",z:"B&B",bk:140,ph:["relais-del-corso-1","relais-del-corso-2","relais-del-corso-3","relais-del-corso-4","relais-del-corso-5","relais-del-corso-6"]},
+ {n:"Relais del Corso",e:"sorrentopoolsuites@gmail.com",a:"Corso Italia 198, 80067 Sorrento (NA)",z:"B&B",sp:140,ph:["relais-del-corso-1","relais-del-corso-2","relais-del-corso-3","relais-del-corso-4","relais-del-corso-5","relais-del-corso-6"]},
  {n:"Colors&Suites",e:"sorrentopoolsuites@gmail.com",a:"Corso Italia 212, 80067 Sorrento (NA)",z:"B&B"},
  {n:"B&B Caruso",e:"carusorooms@gmail.com",a:"Corso Italia 329, 80067 Sorrento (NA)",z:"B&B",code:"CARUSOSODA20"},
  {n:"The Reef Sorrento B&B",e:"info@thereefsorrento.it",a:"Viale Montariello 3, 80067 Sorrento (NA)",z:"B&B"},
@@ -265,8 +265,8 @@ const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;"
 const ZONES=["Tutte","B&B","Hotel"];
 /* bk = Booking.com price per night; shown with the 20% SODA discount */
 const DISC=0.2,BANDS=[{l:"Under €100",max:100},{l:"€100–150",max:150},{l:"Over €150",max:Infinity}];
-const soda=p=>p.bk?Math.round(p.bk*(1-DISC)):0;
-const band=p=>p.bk?BANDS.findIndex(b=>soda(p)<b.max)+1:0;
+const soda=p=>p.sp||(p.bk?Math.round(p.bk*(1-DISC)):0); /* sp = SODA price given directly */
+const band=p=>soda(p)?BANDS.findIndex(b=>soda(p)<b.max)+1:0;
 let price=0;
 const ACC=["#D3FB32","#19EC86","#FF6600","#A9E4FF"];
 let zone="Tutte";const L="en";
@@ -282,7 +282,7 @@ function card(p,i){
  const t=T[L],maps="https://www.google.com/maps/search/?api=1&query="+encodeURIComponent(p.n+", "+p.a);
  const offer=p.code?`<div class="offer"><strong>${esc(t.offer)}</strong>${esc(t.offerTxt)}<div class="code"><span>${esc(p.code)}</span><button type="button" data-copy="${esc(p.code)}">${esc(t.copy)}</button></div></div>`:"";
  const gal=p.ph&&p.ph.length?`<div class="gal"><button type="button" class="gmain" data-open="0" aria-label="Open photos of ${esc(p.n)}"><img src="img/stays/${esc(p.ph[0])}.jpg" alt="${esc(p.n)}" loading="lazy"></button><div class="gthumbs">${p.ph.map((f,k)=>`<button type="button" data-th="${k}" aria-label="Photo ${k+1}"${k?"":' aria-current="true"'}><img src="img/stays/${esc(f)}-t.jpg" alt="" loading="lazy"></button>`).join("")}</div></div>`:"";
- const price=p.bk?`<div class="rate"><b>from €${soda(p)}</b> / night<small>Indicative price with SODA discount</small></div>`:"";
+ const price=soda(p)?`<div class="rate"><b>from €${soda(p)}</b> / night<small>Indicative price with SODA discount</small></div>`:"";
  return `<article class="card" data-i="${P.indexOf(p)}" style="--c:${ACC[i%ACC.length]}">${gal}<div><span class="zone">${esc(zl(p.z))}</span><h3 class="big">${esc(p.n)}</h3></div>
  <div class="row">${ico.pin}<a href="${esc(maps)}" target="_blank" rel="noopener">${esc(p.a)}</a></div>
  <div class="row">${ico.mail}<a href="mailto:${esc(p.e)}">${esc(p.e)}</a></div>${price}${offer}
@@ -297,7 +297,7 @@ function render(){
  const one=t.mq.map(x=>`<span>${esc(x)}</span><img src="img/logo-blue.png" alt="">`).join("");
  track.innerHTML=one+one+one+one;
  const list=P.filter(p=>(zone==="Tutte"||p.z===zone)&&(!price||band(p)===price)&&(!s||(p.n+" "+p.a).toLowerCase().includes(s)));
- chips.innerHTML=ZONES.map(z=>`<button class="chip" type="button" aria-pressed="${z===zone}" data-z="${esc(z)}">${esc(zl(z))}</button>`).join("")+(P.some(p=>p.bk)?`<span class="sep"></span>`+[0,1,2,3].map(k=>`<button class="chip" type="button" aria-pressed="${k===price}" data-pr="${k}">${esc(k?BANDS[k-1].l:"Any price")}</button>`).join(""):"");
+ chips.innerHTML=ZONES.map(z=>`<button class="chip" type="button" aria-pressed="${z===zone}" data-z="${esc(z)}">${esc(zl(z))}</button>`).join("")+(P.some(p=>soda(p))?`<span class="sep"></span>`+[0,1,2,3].map(k=>`<button class="chip" type="button" aria-pressed="${k===price}" data-pr="${k}">${esc(k?BANDS[k-1].l:"Any price")}</button>`).join(""):"");
  count.textContent=list.length===P.length?t.all(P.length):t.some(list.length,P.length);
  grid.innerHTML=list.length?list.map(card).join(""):`<p class="empty">${esc(t.none)}</p>`;
 }
